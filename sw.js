@@ -1,12 +1,12 @@
-// Cache the complete game at install time. Only a fully populated version
+// Cache the standalone game on the device. Only a fully populated version
 // replaces the existing copy. Game progress lives separately in localStorage.
-const version = 'xianting-d435bd5550ac76'
+const version = 'xianting-adbe155dc85efa'
 const root = new URL('./', self.location.href).href
 const files = ["apple-touch-icon.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","OFL.txt"]
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(version)
-    await cache.addAll(files.map(file => new Request(new URL(file === 'index.html' ? './' : file,root),{cache:'reload'})))
+    await cache.addAll(files.map(file => new Request(new URL(file === 'index.html' ? './' : file,root),{cache:'reload',credentials:'omit'})))
     await self.skipWaiting()
   })())
 })
