@@ -1,6 +1,6 @@
 // Cache the standalone game on the device. Only a fully populated version
 // replaces the existing copy. Game progress lives separately in localStorage.
-const version = 'xianting-3ae9a035184f4f'
+const version = 'xianting-bbacad21470f05'
 const root = new URL('./', self.location.href).href
 const files = ["apple-touch-icon.png","icon-192.png","icon-512.png","index.html","manifest.webmanifest","OFL.txt"]
 self.addEventListener('install', event => {
